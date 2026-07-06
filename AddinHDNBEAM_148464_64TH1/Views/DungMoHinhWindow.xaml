@@ -1,0 +1,248 @@
+<Window x:Class="AddinHDNBeam_148464_64TH1.Views.DungMoHinhWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Dựng mô hình từ ETABS"
+        Height="680"
+        Width="1120"
+        WindowStartupLocation="CenterScreen">
+
+    <Window.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#FAFBFC" Offset="0"/>
+            <GradientStop Color="#F0F2F5" Offset="1"/>
+        </LinearGradientBrush>
+    </Window.Background>
+
+    <Window.Resources>
+        <!-- Button Standard Style -->
+        <Style TargetType="Button">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#DADCE0"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Foreground" Value="#3C4043"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Height" Value="36"/>
+            <Setter Property="Padding" Value="16,0"/>
+            <Setter Property="Margin" Value="4"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border" 
+                                Background="{TemplateBinding Background}" 
+                                BorderBrush="{TemplateBinding BorderBrush}" 
+                                BorderThickness="{TemplateBinding BorderThickness}" 
+                                CornerRadius="6" 
+                                SnapsToDevicePixels="true">
+                            <ContentPresenter HorizontalAlignment="Center" 
+                                              VerticalAlignment="Center" 
+                                              Margin="{TemplateBinding Padding}" 
+                                              RecognizesAccessKey="True"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="true">
+                                <Setter TargetName="border" Property="Background" Value="#F8F9FA"/>
+                                <Setter TargetName="border" Property="BorderBrush" Value="#1A73E8"/>
+                                <Setter Property="Foreground" Value="#1A73E8"/>
+                                <Setter Property="Cursor" Value="Hand"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="true">
+                                <Setter TargetName="border" Property="Background" Value="#F1F3F4"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Button Primary Style -->
+        <Style x:Key="PrimaryButtonStyle" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="Background" Value="#1A73E8"/>
+            <Setter Property="BorderBrush" Value="#1A73E8"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border" 
+                                Background="{TemplateBinding Background}" 
+                                BorderBrush="{TemplateBinding BorderBrush}" 
+                                BorderThickness="{TemplateBinding BorderThickness}" 
+                                CornerRadius="6" 
+                                SnapsToDevicePixels="true">
+                            <ContentPresenter HorizontalAlignment="Center" 
+                                              VerticalAlignment="Center" 
+                                              Margin="{TemplateBinding Padding}" 
+                                              RecognizesAccessKey="True"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="true">
+                                <Setter TargetName="border" Property="Background" Value="#1557B0"/>
+                                <Setter TargetName="border" Property="BorderBrush" Value="#1557B0"/>
+                                <Setter Property="Foreground" Value="White"/>
+                                <Setter Property="Cursor" Value="Hand"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="true">
+                                <Setter TargetName="border" Property="Background" Value="#174EA6"/>
+                                <Setter TargetName="border" Property="BorderBrush" Value="#174EA6"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- GroupBox Style -->
+        <Style TargetType="GroupBox">
+            <Setter Property="BorderBrush" Value="#DADCE0"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Margin" Value="6"/>
+            <Setter Property="Padding" Value="4"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="GroupBox">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+                            <Border Grid.Row="0" Grid.RowSpan="2" 
+                                    BorderBrush="{TemplateBinding BorderBrush}" 
+                                    BorderThickness="{TemplateBinding BorderThickness}" 
+                                    CornerRadius="6" 
+                                    Background="White"/>
+                            <Border Grid.Row="0" 
+                                    Background="#F8F9FA" 
+                                    CornerRadius="5,5,0,0" 
+                                    Padding="10,6" 
+                                    BorderBrush="{TemplateBinding BorderBrush}" 
+                                    BorderThickness="0,0,0,1">
+                                <ContentPresenter ContentSource="Header" 
+                                                  RecognizesAccessKey="True" 
+                                                  TextElement.Foreground="#3C4043" 
+                                                  TextElement.FontWeight="Bold" 
+                                                  TextElement.FontSize="11.5"/>
+                            </Border>
+                            <ContentPresenter Grid.Row="1" Margin="{TemplateBinding Padding}"/>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- DataGrid Modern Style -->
+        <Style TargetType="DataGrid">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#DADCE0"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="RowBackground" Value="White"/>
+            <Setter Property="AlternatingRowBackground" Value="#F8F9FA"/>
+            <Setter Property="GridLinesVisibility" Value="Horizontal"/>
+            <Setter Property="HorizontalGridLinesBrush" Value="#F1F3F4"/>
+            <Setter Property="VerticalGridLinesBrush" Value="Transparent"/>
+            <Setter Property="RowHeight" Value="26"/>
+            <Setter Property="BorderThickness" Value="0"/>
+        </Style>
+        
+        <Style TargetType="DataGridColumnHeader">
+            <Setter Property="Background" Value="#F1F3F4"/>
+            <Setter Property="Foreground" Value="#3C4043"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="Padding" Value="8,4"/>
+            <Setter Property="BorderBrush" Value="#DADCE0"/>
+            <Setter Property="BorderThickness" Value="0,0,0,1"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="40"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- THANH TIÊU ĐỀ GRADIENT -->
+        <Border Grid.Row="0" CornerRadius="0">
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                    <GradientStop Color="#1A73E8" Offset="0"/>
+                    <GradientStop Color="#4285F4" Offset="0.5"/>
+                    <GradientStop Color="#669DF6" Offset="1"/>
+                </LinearGradientBrush>
+            </Border.Background>
+            <DockPanel LastChildFill="True">
+                <TextBlock Text="🏗 DỰNG MÔ HÌNH TỪ ETABS DATABASE"
+                           Foreground="White"
+                           FontSize="14"
+                           FontWeight="Bold"
+                           VerticalAlignment="Center"
+                           Margin="15,0,0,0"/>
+            </DockPanel>
+        </Border>
+
+        <!-- NỘI DUNG CHÍNH -->
+        <Grid Grid.Row="1" Margin="10">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="220"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="56"/>
+            </Grid.RowDefinitions>
+
+            <!-- KHUNG LƯỚI VÀ CAO ĐỘ -->
+            <Grid Grid.Row="0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+
+                <GroupBox Header="Lưới phương X" Margin="5">
+                    <DataGrid x:Name="dgGridX"
+                              AutoGenerateColumns="True"
+                              AutoGeneratingColumn="DataGrid_AutoGeneratingColumn"/>
+                </GroupBox>
+
+                <GroupBox Header="Lưới phương Y" Grid.Column="1" Margin="5">
+                    <DataGrid x:Name="dgGridY"
+                              AutoGenerateColumns="True"
+                              AutoGeneratingColumn="DataGrid_AutoGeneratingColumn"/>
+                </GroupBox>
+
+                <GroupBox Header="Cao độ tầng" Grid.Column="2" Margin="5">
+                    <DataGrid x:Name="dgLevel"
+                              AutoGenerateColumns="True"
+                              AutoGeneratingColumn="DataGrid_AutoGeneratingColumn"/>
+                </GroupBox>
+            </Grid>
+
+            <!-- KHUNG THÔNG TIN PHẦN TỬ -->
+            <Grid Grid.Row="1" Margin="0,5,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+
+                <GroupBox Header="Thông tin phần tử dầm" Margin="5">
+                    <DataGrid x:Name="dgBeam"
+                              AutoGenerateColumns="True"
+                              AutoGeneratingColumn="DataGrid_AutoGeneratingColumn"/>
+                </GroupBox>
+
+                <GroupBox Header="Thông tin phần tử cột" Grid.Column="1" Margin="5">
+                    <DataGrid x:Name="dgColumn"
+                              AutoGenerateColumns="True"
+                              AutoGeneratingColumn="DataGrid_AutoGeneratingColumn"/>
+                </GroupBox>
+            </Grid>
+
+            <!-- THANH ĐIỀU KHIỂN DƯỚI -->
+            <Button Grid.Row="2"
+                    Content="DỰNG MÔ HÌNH"
+                    Style="{StaticResource PrimaryButtonStyle}"
+                    Width="160"
+                    Height="36"
+                    HorizontalAlignment="Right"
+                    Margin="0,10,10,10"
+                    Click="BtnDungMoHinh_Click"/>
+        </Grid>
+    </Grid>
+</Window>

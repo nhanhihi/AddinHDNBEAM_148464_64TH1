@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 820" width="1000" height="820" style="background-color: #FFFFFF; font-family: 'Segoe UI', Arial, sans-serif;">
+    <!-- Main Title -->
+    <text x="500" y="35" text-anchor="middle" font-size="20" font-weight="bold" fill="#0F172A">SƠ ĐỒ LỚP UML (UML CLASS DIAGRAM) - TIẾNG VIỆT</text>
+    
+    <!-- ================= CLASSES ================= -->
+
+    <!-- DichVuHinhHocDam (Static/Service Class) -->
+    <g>
+        <rect x="50" y="70" width="280" height="150" fill="#F8FAFC" stroke="#0D9488" stroke-width="2"/>
+        <rect x="50" y="70" width="280" height="35" fill="#0D9488"/>
+        <text x="190" y="88" text-anchor="middle" fill="#FFFFFF" font-weight="bold" font-size="12">&lt;&lt;static&gt;&gt;</text>
+        <text x="190" y="100" text-anchor="middle" fill="#FFFFFF" font-weight="bold" font-size="13">DichVuHinhHocDam</text>
+        
+        <!-- Methods -->
+        <text x="60" y="125" fill="#334155" font-size="11" font-weight="bold">Phương thức:</text>
+        <text x="60" y="145" fill="#0F172A" font-size="11">+QuetTimGoiDo(doc, dam) : List</text>
+        <text x="60" y="165" fill="#0F172A" font-size="11">+QuetTimDamPhu(doc, dam) : List</text>
+        <text x="60" y="185" fill="#0F172A" font-size="11">+PhanChiaNhip(dam, dsGoiDo) : List</text>
+    </g>
+
+    <!-- DoiTuongDam (Core Model Class) -->
+    <g>
+        <rect x="380" y="70" width="260" height="180" fill="#F8FAFC" stroke="#1E5FAF" stroke-width="2"/>
+        <rect x="380" y="70" width="260" height="35" fill="#1E5FAF"/>
+        <text x="510" y="92" text-anchor="middle" fill="#FFFFFF" font-weight="bold" font-size="14">DoiTuongDam</text>
+        
+        <!-- Attributes -->
+        <text x="390" y="120" fill="#0F172A" font-size="11">+List&lt;string&gt; DanhSachIdDamRevit</text>
+        <text x="390" y="135" fill="#0F172A" font-size="11">+string KyHieuDam</text>
+        <text x="390" y="150" fill="#0F172A" font-size="11">+double ChieuRong</text>
+        <text x="390" y="165" fill="#0F172A" font-size="11">+double ChieuCao</text>
+        <text x="390" y="180" fill="#0F172A" font-size="11">+List&lt;DuLieuGoiDo&gt; DanhSachGoiDo</text>
+        <text x="390" y="195" fill="#0F172A" font-size="11">+List&lt;DuLieuDamPhu&gt; DanhSachDamPhu</text>
+        <text x="390" y="210" fill="#0F172A" font-size="11">+List&lt;DuLieuNhip&gt; DanhSachNhip</text>
+        
+        <line x1="380" y1="220" x2="640" y2="220" stroke="#E2E8F0" stroke-width="1"/>
+        <text x="390" y="235" fill="#0F172A" font-size="11">+ThemNhip(DuLieuNhip nhip)</text>
+    </g>
+
+    <!-- DuLieuGoiDo -->
+    <g>
+        <rect x="50" y="320" width="220" height="130" fill="#F8FAFC" stroke="#1E5FAF" stroke-width="1.5"/>
+        <rect x="50" y="320" width="220" height="30" fill="#1E5FAF"/>
+        <text x="160" y="340" text-anchor="middle" fill="#FFFFFF" font-weight="bold" font-size="13">DuLieuGoiDo</text>
+        
+        <text x="60" y="370" fill="#0F172A" font-size="11">+string IdDoiTuong</text>
+        <text x="60" y="388" fill="#0F172A" font-size="11">+string TenGoi</text>
+        <text x="60" y="406" fill="#0F172A" font-size="11">+double ViTri</text>
+        <text x="60" y="424" fill="#0F172A" font-size="11">+double BeRongGoi</text>
+        <text x="60" y="442" fill="#0F172A" font-size="11">+LoaiGoiDo LoaiGoi</text>
+    </g>
+
+    <!-- DuLieuNhip -->
+    <g>
+        <rect x="380" y="320" width="220" height="130" fill="#F8FAFC" stroke="#1E5FAF" stroke-width="1.5"/>
+        <rect x="380" y="320" width="220" height="30" fill="#1E5FAF"/>
+        <text x="490" y="340" text-anchor="middle" fill="#FFFFFF" font-weight="bold" font-size="13">DuLieuNhip</text>
+        
+        <text x="390" y="370" fill="#0F172A" font-size="11">+int SoThuTuNhip</text>
+        <text x="390" y="388" fill="#0F172A" font-size="11">+double ChieuDaiTimTim</text>
+        <text x="390" y="406" fill="#0F172A" font-size="11">+double ChieuDaiThongThuy</text>
+        <text x="390" y="424" fill="#0F172A" font-size="11">+string IdGoiTrai</text>
+        <text x="390" y="442" fill="#0F172A" font-size="11">+string IdGoiPhai</text>
+    </g>
+
+    <!-- DuLieuDamPhu -->
+    <g>
+        <rect x="710" y="320" width="220" height="110" fill="#F8FAFC" stroke="#1E5FAF" stroke-width="1.5"/>
+        <rect x="710" y="320" width="220" height="30" fill="#1E5FAF"/>
+        <text x="820" y="340" text-anchor="middle" fill="#FFFFFF" font-weight="bold" font-size="13">DuLieuDamPhu</text>
+        
+        <text x="720" y="370" fill="#0F172A" font-size="11">+string IdDoiTuong</text>
+        <text x="720" y="388" fill="#0F172A" font-size="11">+string TenDamPhu</text>
+        <text x="720" y="406" fill="#0F172A" font-size="11">+double ViTriGiaoCat</text>
+        <text x="720" y="424" fill="#0F172A" font-size="11">+double BeRongDamPhu</text>
+    </g>
+
+    <!-- LoaiGoiDo (Enum) -->
+    <g>
+        <rect x="50" y="520" width="180" height="110" fill="#F8FAFC" stroke="#4B5563" stroke-width="1.5"/>
+        <rect x="50" y="520" width="180" height="30" fill="#4B5563"/>
+        <text x="140" y="538" text-anchor="middle" fill="#FFFFFF" font-weight="bold" font-size="11">&lt;&lt;enumeration&gt;&gt;</text>
+        <text x="140" y="548" text-anchor="middle" fill="#FFFFFF" font-weight="bold" font-size="12">LoaiGoiDo</text>
+        
+        <text x="60" y="570" fill="#0F172A" font-size="11">COT (Cột)</text>
+        <text x="60" y="590" fill="#0F172A" font-size="11">TUONG (Tường)</text>
+        <text x="60" y="610" fill="#0F172A" font-size="11">DAM_CHINH (Dầm chính)</text>
+    </g>
+
+    <!-- DuLieuCotThepDam -->
+    <g>
+        <rect x="380" y="520" width="220" height="220" fill="#F8FAFC" stroke="#1E5FAF" stroke-width="1.5"/>
+        <rect x="380" y="520" width="220" height="30" fill="#1E5FAF"/>
+        <text x="490" y="540" text-anchor="middle" fill="#FFFFFF" font-weight="bold" font-size="13">DuLieuCotThepDam</text>
+        
+        <text x="390" y="570" fill="#0F172A" font-size="11">+int DuongKinhThepTren</text>
+        <text x="390" y="588" fill="#0F172A" font-size="11">+int SoThanhThepTren</text>
+        <text x="390" y="606" fill="#0F172A" font-size="11">+int DuongKinhThepDuoi</text>
+        <text x="390" y="624" fill="#0F172A" font-size="11">+int SoThanhThepDuoi</text>
+        <text x="390" y="642" fill="#0F172A" font-size="11">+int DuongKinhThepHong</text>
+        <text x="390" y="660" fill="#0F172A" font-size="11">+int SoLopThepHong</text>
+        <text x="390" y="678" fill="#0F172A" font-size="11">+int DuongKinhThepDai</text>
+        <text x="390" y="696" fill="#0F172A" font-size="11">+int KhoangCachThepDai</text>
+    </g>
+
+    <!-- ================= RELATIONSHIPS ================= -->
+
+    <!-- DoiTuongDam to DuLieuGoiDo (Composition) -->
+    <!-- Drawn Diamond manually to avoid marker errors in Visio -->
+    <path d="M 450 250 L 454 256 L 450 262 L 446 256 Z" fill="#0F172A" />
+    <path d="M 160 320 L 160 270 L 450 270 L 450 262" fill="none" stroke="#0F172A" stroke-width="1.5"/>
+    <text x="170" y="300" font-size="10" fill="#475569">nhiều</text>
+    <text x="460" y="285" font-size="10" fill="#475569">1</text>
+
+    <!-- DoiTuongDam to DuLieuNhip (Composition) -->
+    <path d="M 490 250 L 494 256 L 490 262 L 486 256 Z" fill="#0F172A" />
+    <path d="M 490 320 L 490 262" fill="none" stroke="#0F172A" stroke-width="1.5"/>
+    <text x="500" y="300" font-size="10" fill="#475569">nhiều</text>
+    <text x="500" y="275" font-size="10" fill="#475569">1</text>
+
+    <!-- DoiTuongDam to DuLieuDamPhu (Composition) -->
+    <path d="M 530 250 L 534 256 L 530 262 L 526 256 Z" fill="#0F172A" />
+    <path d="M 820 320 L 820 270 L 530 270 L 530 262" fill="none" stroke="#0F172A" stroke-width="1.5"/>
+    <text x="830" y="300" font-size="10" fill="#475569">nhiều</text>
+
+    <!-- DuLieuNhip to DuLieuCotThepDam (Aggregation) -->
+    <!-- Hollow Diamond -->
+    <path d="M 490 450 L 494 456 L 490 462 L 486 456 Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.5" />
+    <path d="M 490 520 L 490 462" fill="none" stroke="#0F172A" stroke-width="1.5"/>
+    <text x="500" y="500" font-size="10" fill="#475569">1</text>
+    <text x="500" y="475" font-size="10" fill="#475569">1</text>
+
+    <!-- DuLieuGoiDo to LoaiGoiDo -->
+    <path d="M 140 450 L 140 514" fill="none" stroke="#0F172A" stroke-width="1.5" stroke-dasharray="5,5"/>
+    <path d="M 140 520 L 136 512 L 144 512 Z" fill="#0F172A" />
+
+    <!-- DichVuHinhHocDam to DoiTuongDam (Dependency) -->
+    <path d="M 330 145 L 374 145" fill="none" stroke="#0F172A" stroke-width="1.5" stroke-dasharray="5,5"/>
+    <path d="M 380 145 L 372 141 L 372 149 Z" fill="#0F172A" />
+    <text x="340" y="135" font-size="10" fill="#475569">tạo ra</text>
+
+</svg>

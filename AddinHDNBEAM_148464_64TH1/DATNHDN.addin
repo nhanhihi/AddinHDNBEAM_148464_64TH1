@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<RevitAddIns>
+  <AddIn Type="Application">
+    <Name>HDN BEAM Addin</Name>
+    <Assembly>D:\ĐỒ ÁN TỐT NGHIỆP HDN\Phần Tin Học\DATN_HoangDucNhan_148464\AddinHDNBEAM_148464_64TH1\AddinHDNBEAM_148464_64TH1\bin\Debug\net8.0-windows\AddinHDNBEAM_148464_64TH1.dll</Assembly>
+    <AddInId>3D4FF22F-CDB9-4710-89E9-77260EFEA718</AddInId>
+    <FullClassName>AddinHDNBeam_148464_64TH1.MainClass</FullClassName>
+    <VendorId>HDN</VendorId>
+    <VendorDescription>HDN BEAM Addin</VendorDescription>
+  </AddIn>
+</RevitAddIns>

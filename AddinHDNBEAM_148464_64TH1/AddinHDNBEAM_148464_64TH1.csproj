@@ -1,0 +1,95 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>net8.0-windows</TargetFramework>
+
+		<UseWPF>true</UseWPF>
+		<UseWindowsForms>true</UseWindowsForms>
+
+		<PlatformTarget>x64</PlatformTarget>
+		<RuntimeIdentifier>win-x64</RuntimeIdentifier>
+
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<None Remove="Assets\banve.png" />
+		<None Remove="Assets\create.png" />
+		<None Remove="Assets\icons8-cancel-32.png" />
+		<None Remove="Assets\icons8-cancel-subscription-32.png" />
+		<None Remove="Assets\info.png" />
+		<None Remove="Assets\matcat.png" />
+		<None Remove="Assets\newproject.png" />
+		<None Remove="Assets\openproject.png" />
+		<None Remove="Assets\saveproject.png" />
+		<None Remove="Assets\tinhtoan.png" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Content Include="Assets\banve.png">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
+
+		<Content Include="Assets\create.png">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
+
+		<Content Include="Assets\icons8-cancel-32.png">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
+
+		<Content Include="Assets\icons8-cancel-subscription-32.png">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
+
+		<Content Include="Assets\info.png">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
+
+		<Content Include="Assets\matcat.png">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
+
+		<Content Include="Assets\newproject.png">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
+
+		<Content Include="Assets\openproject.png">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
+
+		<Content Include="Assets\saveproject.png">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
+
+		<Content Include="Assets\tinhtoan.png">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
+	</ItemGroup>
+
+	<ItemGroup>
+		<Reference Include="RevitAPI">
+			<HintPath>..\..\..\..\..\revit 2026\Revit 2026\RevitAPI.dll</HintPath>
+		</Reference>
+
+		<Reference Include="RevitAPIUI">
+			<HintPath>..\..\..\..\..\revit 2026\Revit 2026\RevitAPIUI.dll</HintPath>
+		</Reference>
+	</ItemGroup>
+
+	<ItemGroup>
+		<Folder Include="ViewModels\" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="System.Data.Odbc" Version="8.0.0">
+			<CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+		</PackageReference>
+	</ItemGroup>
+
+	<Target Name="CopyOdbcDll" AfterTargets="Build">
+		<Copy SourceFiles="$(UserProfile)\.nuget\packages\system.data.odbc\8.0.0\runtimes\win\lib\net8.0\System.Data.Odbc.dll" DestinationFolder="$(OutputPath)" />
+	</Target>
+
+</Project>

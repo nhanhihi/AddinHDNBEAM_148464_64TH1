@@ -1,0 +1,11 @@
+{
+  "profiles": {
+    "AddinHDNBEAM_148464_64TH1": {
+      "commandName": "Project"
+    },
+    "Revit 26": {
+      "commandName": "Executable",
+      "executablePath": "D:\\revit 2026\\Revit 2026\\Revit.exe"
+    }
+  }
+}
